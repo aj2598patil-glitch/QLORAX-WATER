@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QLORAX WATER</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#eefaff;color:#123}
+header{background:#0077b6;color:white;padding:25px;text-align:center}
+header h1{margin:0;font-size:30px}
+header p{margin-bottom:0}
+main{max-width:600px;margin:20px auto;padding:15px}
+.card{background:white;padding:20px;margin:15px 0;border-radius:15px;box-shadow:0 3px 12px #ccd}
+input{width:100%;padding:13px;margin:8px 0;border:1px solid #aaa;border-radius:8px;font-size:16px}
+button{width:100%;padding:15px;background:#0077b6;color:white;border:0;border-radius:9px;font-size:17px;margin-top:12px}
+.qty{display:flex;align-items:center;gap:12px}
+.qty input{width:90px}
+footer{text-align:center;padding:20px;background:#0077b6;color:white}
+</style>
+</head>
+<body>
+<header>
+<h1>💧 QLORAX WATER</h1>
+<p>Pure Water | Fresh Life</p>
+<p>Satvik Natural Food and Beverages</p>
+</header>
+
+<main>
+<div class="card">
+<h2>Welcome to QLORAX WATER</h2>
+<p>तुमच्या पाण्याच्या ऑर्डरसाठी आमच्याशी संपर्क करा.</p>
+</div>
+
+<div class="card">
+<h2>🛒 तुमची ऑर्डर</h2>
+
+<label>500 ML Bottles</label>
+<div class="qty">
+<input type="number" id="q500" min="0" value="0">
+</div>
+
+<label>1 Litre Bottles</label>
+<div class="qty">
+<input type="number" id="q1000" min="0" value="0">
+</div>
+
+<label>तुमचे नाव</label>
+<input id="name" placeholder="पूर्ण नाव">
+
+<label>मोबाईल नंबर</label>
+<input id="phone" type="tel" placeholder="मोबाईल नंबर">
+
+<label>डिलिव्हरी पत्ता</label>
+<input id="address" placeholder="पूर्ण पत्ता">
+
+<button onclick="order()">WhatsApp वर ऑर्डर करा</button>
+</div>
+</main>
+
+<footer>
+<p>QLORAX WATER</p>
+<p>Contact: +91 9421675581</p>
+</footer>
+
+<script>
+function order(){
+let a=Number(document.getElementById('q500').value);
+let b=Number(document.getElementById('q1000').value);
+let n=document.getElementById('name').value;
+let p=document.getElementById('phone').value;
+let ad=document.getElementById('address').value;
+
+if(!n||!p||!ad||a+b===0){
+alert("कृपया सर्व माहिती आणि ऑर्डर भरा");
+return;
+}
+
+let msg="QLORAX WATER ORDER\n"+
+"Name: "+n+"\n"+
+"Mobile: "+p+"\n"+
+"Address: "+ad+"\n"+
+"500 ML: "+a+" bottles\n"+
+"1 Litre: "+b+" bottles";
+
+window.open("https://wa.me/919421675581?text="+encodeURIComponent(msg),"_blank");
+}
+</script>
+</body>
+</html>
